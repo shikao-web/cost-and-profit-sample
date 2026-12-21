@@ -3,6 +3,7 @@ CREATE TABLE IF NOT EXISTS cost_records (
 
     name TEXT NOT NULL,
     category TEXT NOT NULL,
+    datetime TEXT NOT NULL,
 
     quantity REAL,
     unit TEXT,

@@ -55,7 +55,7 @@ table, th, td {
 }
 
 thead {
-    background-color: #eca7ff;
+    background-color: #a9ec9c;
 }
 
 th, td {
@@ -102,4 +102,35 @@ form p {
     grid-column: 1 / -1;
     color: #555;
     font-size: 0.9em;
+}
+
+.result-section {
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 5px;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.result-table {
+    margin-top: 20px;
+    padding: 10px;
+    border: 2px solid #333;
+    border-radius: 5px;
+    background-color: #fff;
+}
+
+.result-table thead {
+    background-color: #fff;
+    border-bottom: 6px double #333;
+}
+
+
+
+
+/* 未実装のStyle */
+.not-yet-todo {
+    background-color: #ff9393;
+    border: 2px solid #ccc;
+    box-shadow: none;
 }

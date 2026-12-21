@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}払い出し単価計算{% endblock %}
+
+{% block content %}
+
+<h1>払い出し単価計算</h1>
+
+<section>
+    <h2>期間選択</h2>
+    <form method="get" action="{{ url_for('calculate_unit_price') }}">
+        <label for="date">日付（年月）:</label>
+        <input type="month" id="date" name="date" required>
+
+        <button type="submit">絞り込み</button>
+    </form>
+</section>
+
+{% if year and month %}
+    <section>
+        <h2>材料の受払記録（{{ year }}年{{ month }}月）</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>日付</th>
+                    <th>摘要</th>
+                    <th>数量</th>
+                    <th>単価</th>
+                    <th>金額</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td>{{ row.datetime }}</td>
+                    <td>{{ row.category }}</td>
+                    <td>{{ row.quantity }}</td>
+                    <td>{{ row.unit_price }}</td>
+                    <td>{{ row.amount }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="result-section">
+        <h2>計算結果</h2>
+
+        {% if calc_result == None %}
+        <div class="not-yet-todo">
+            <h3>TODO1: 払い出し単価計算を実装する</h3>
+            <p>この部分はまだ実装されていません。払い出し単価計算のロジックを追加してください。</p>
+        </div>
+        {% else %}
+        <table class="result-table">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>材料費払出金額</th>
+                    <th>月末在庫金額</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>先入先出法</td>
+                    <td>{{ calc_result.fifo_cost }}</td>
+                    <td>{{ calc_result.fifo_inventory }}</td>
+                </tr>
+                <tr>
+                    <td>移動平均法</td>
+                    <td>{{ calc_result.moving_average_cost }}</td>
+                    <td>{{ calc_result.moving_average_inventory }}</td>
+                </tr>
+            </tbody>
+        </table>
+        {% endif %}
+    </section>
+
+{% else %}
+    <p>期間を選択してください。</p>
+{% endif %}
+
+
+
+{% endblock %}

@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 
-{% block title %}Dashboard{% endblock %}
+{% block title %}データ追加{% endblock %}
 
 {% block content %}
 
-<h1>Create New Record</h1>
+<h1>データ追加</h1>
 
 <form method="POST" action="{{ url_for('new_record') }}" id="new-record-form">
     <label for="name">原価記録の名称:</label>
@@ -13,12 +13,15 @@
     <label for="category">カテゴリ:</label>
     <select id="category" name="category" required>
         <option value="" disabled selected>選択してください</option>
-        <option value="直接材料費">直接材料費</option>
+        <option value="直接材料費">直接材料費（受入）</option>
+        <option value="直接材料費">直接材料費（払出）</option>
         <option value="直接労務費">直接労務費</option>
         <option value="直接経費">直接経費</option>
         <option value="製造間接費">製造間接費</option>
     </select>
 
+    <label for="datetime">日付:</label>
+    <input type="date" id="datetime" name="datetime" required>
 
     <label for="quantity">数量:</label>
     <input type="number" id="quantity" name="quantity" required>
