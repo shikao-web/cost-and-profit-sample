@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h1>Create New Record</h1>
+
+<form method="POST" action="{{ url_for('new_record') }}" id="new-record-form">
+    <label for="name">原価記録の名称:</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="category">カテゴリ:</label>
+    <select id="category" name="category" required>
+        <option value="" disabled selected>選択してください</option>
+        <option value="直接材料費">直接材料費</option>
+        <option value="直接労務費">直接労務費</option>
+        <option value="直接経費">直接経費</option>
+        <option value="製造間接費">製造間接費</option>
+    </select>
+
+
+    <label for="quantity">数量:</label>
+    <input type="number" id="quantity" name="quantity" required>
+
+    <label for="unit">単位:</label>
+    <input type="text" id="unit" name="unit" required>
+
+    <label for="unit_price">単価:</label>
+    <input type="number" id="unit_price" name="unit_price" step="0.01" required>
+
+    <label for="amount" required>金額:</label>
+    <input type="number" id="amount" name="amount" step="0.01" required>
+    
+    <p>注：数量と単価を入力した場合、金額は自動的に計算され、手入力した金額は無視されます。</p>
+
+    <button type="submit">原価登録</button>
+</form>
+
+{% endblock %}
