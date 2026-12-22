@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 
-{% block title %}Dashboard{% endblock %}
+{% block title %}ダッシュボード{% endblock %}
 
 {% block content %}
 
-<h1>Dashboard</h1>
+<h1>ダッシュボード</h1>
 
 
 {% if not rows %}
@@ -17,6 +17,7 @@
                 <th>ID</th>
                 <th>原価の名称</th>
                 <th>カテゴリ</th>
+                <th>日付</th>
                 <th>数量</th>
                 <th>単位</th>
                 <th>単価</th>
@@ -31,6 +32,7 @@
                 <td>{{ row.id }}</td>
                 <td>{{ row.name }}</td>
                 <td>{{ row.category }}</td>
+                <td>{{ row.datetime }}</td>
                 <td>{{ row.quantity }}</td>
                 <td>{{ row.unit }}</td>
                 <td>{{ row.unit_price }}</td>
