@@ -31,10 +31,10 @@
     <input type="text" id="unit" name="unit" value="{{ record.unit }}" required>
 
     <label for="unit_price">単価:</label>
-    <input type="number" id="unit_price" name="unit_price" step="0.01" value="{{ record.unit_price }}" required>
+    <input type="number" id="unit_price" name="unit_price" step="0.01" value="{{ record.unit_price }}">
 
     <label for="amount">金額:</label>
-    <input type="number" id="amount" name="amount" step="0.01" value="{{ record.amount }}" required>
+    <input type="number" id="amount" name="amount" step="0.01" value="{{ record.amount }}">
 
     <p>注：数量と単価を入力した場合、金額は自動的に計算され、手入力した金額は無視されます。</p>
 

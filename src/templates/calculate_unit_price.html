@@ -46,9 +46,9 @@
     <section class="result-section">
         <h2>計算結果</h2>
 
-        {% if calc_result == None %}
+        {% if calc_results == None %}
         <div class="not-yet-todo">
-            <h3>TODO1: 払い出し単価計算を実装する</h3>
+            <h3>TODO: 払い出し単価計算を実装する</h3>
             <p>この部分はまだ実装されていません。払い出し単価計算のロジックを追加してください。</p>
         </div>
         {% else %}
@@ -63,13 +63,13 @@
             <tbody>
                 <tr>
                     <td>先入先出法</td>
-                    <td>{{ calc_result.fifo_cost }}</td>
-                    <td>{{ calc_result.fifo_inventory }}</td>
+                    <td>{{ calc_results.fifo_cost }}</td>
+                    <td>{{ calc_results.fifo_inventory }}</td>
                 </tr>
                 <tr>
                     <td>移動平均法</td>
-                    <td>{{ calc_result.moving_average_cost }}</td>
-                    <td>{{ calc_result.moving_average_inventory }}</td>
+                    <td>{{ calc_results.moving_average_cost }}</td>
+                    <td>{{ calc_results.moving_average_inventory }}</td>
                 </tr>
             </tbody>
         </table>

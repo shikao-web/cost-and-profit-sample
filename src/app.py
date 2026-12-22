@@ -74,7 +74,7 @@ def delete_record(record_id):
     execute("DELETE FROM cost_records WHERE id=?", (record_id,))
     return redirect("/dashboard")
 
-
+# 払い出し単価計算
 @app.route("/calculate/unit_price", methods=["GET"])
 def calculate_unit_price():
     date = request.args.get("date")
@@ -85,23 +85,9 @@ def calculate_unit_price():
         rows = select("SELECT * FROM cost_records WHERE (category = '直接材料費（受入）' OR category = '直接材料費（払出）') AND strftime('%Y', datetime) = ? AND strftime('%m', datetime) = ?", (y, m))
         calc = Calc(rows)
         calc_result = calc.calculate_unit_price()
-        return render_template("calculate_unit_price.html", rows=rows, year=y, month=m, calc_result=calc_result)
+        return render_template("calculate_unit_price.html", rows=rows, year=y, month=m, calc_results=calc_result)
     else:
-        return render_template("calculate_unit_price.html", rows=[], year=None, month=None, calc_result=None)
-
-
-@app.route("/calculate/individual_cost", methods=["GET"])
-def calculate_individual_cost():
-    return render_template("calculate_individual_cost.html")
-
-@app.route("/calculate/simple_total_cost", methods=["GET"])
-def calculate_simple_total_cost():
-    return render_template("calculate_simple_total_cost.html")
-
-@app.route("/calculate/direct_cost", methods=["GET"])
-def calculate_direct_cost():
-    return render_template("calculate_direct_cost.html")
-
+        return render_template("calculate_unit_price.html", rows=[], year=None, month=None, calc_results=None)
 
 
 if __name__ == "__main__":
