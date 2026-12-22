@@ -83,7 +83,7 @@ def calculate_unit_price():
 
     if date:
         rows = select("SELECT * FROM cost_records WHERE (category = '直接材料費（受入）' OR category = '直接材料費（払出）') AND strftime('%Y', datetime) = ? AND strftime('%m', datetime) = ?", (y, m))
-        calc = Calc(rows)
+        calc = Calc(year=y, month=m)
         calc_result = calc.calculate_unit_price()
         return render_template("calculate_unit_price.html", rows=rows, year=y, month=m, calc_results=calc_result)
     else:
