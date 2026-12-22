@@ -1,4 +1,5 @@
-# 00_Python_TEMP_1
+# 原価計算システム（学習用）
+
 
 ## 1. 環境構築手順（Windows | PowerShell）
 1. 適当なディレクトリで以下のコマンドを実行する。
@@ -39,3 +40,12 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 4. hello.pyを実行して動作確認する
+
+
+## 3. アプリケーションの起動
+1. 以下のコマンドを実行する
+```bash
+python src/app.py
+```
+
+2. ブラウザで指定されたURLを開く
