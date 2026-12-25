@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Error: {{code}}</title>
+</head>
+
+<body>
+    <h1>Error: {{code}}</h1>
+    {% if code == 400 %}
+    <p>Invalid request. Please open the page again.</p>
+    {% elif code == 404 %}
+    <p>Page not found.</p>
+    {% elif code == 405 %}
+    <p>Method not allowed.</p>
+    {% else %}
+    <p>Something went wrong. Please try again later.</p>
+    {% endif %}
+    <p><a href="{{ url_for('dashboard') }}">Back to dashboard</a></p>
+</body>
+
+</html>
