@@ -51,6 +51,11 @@
             <h3>TODO: 払い出し単価計算を実装する</h3>
             <p>この部分はまだ実装されていません。払い出し単価計算のロジックを追加してください。</p>
         </div>
+        {% elif calc_results == "ValueError" %}
+        <div class="error-message">
+            <h3>エラー: 計算中にエラーが発生しました</h3>
+            <p>日付は数値で入力してください。</p>
+        </div>
         {% else %}
         <table class="result-table">
             <thead>
