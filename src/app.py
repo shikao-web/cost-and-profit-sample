@@ -89,6 +89,15 @@ def calculate_unit_price():
     else:
         return render_template("calculate_unit_price.html", rows=[], year=None, month=None, calc_results=None)
 
+# エラー処理
+@app.errorhandler(400)
+@app.errorhandler(404)
+@app.errorhandler(405)
+@app.errorhandler(500)
+def handle_error(error):
+    return render_template("error.html", code=error.code), error.code
+
+
 
 if __name__ == "__main__":
     app.run(debug=True)
