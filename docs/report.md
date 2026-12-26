@@ -8,15 +8,21 @@
 - 払い出し単価計算
 
 ## 3. システム設計
-### 3.1. フォルダ構成
+### 3.1. ディレクトリ構成
 ```
 cost-and-profit-sample/
 ├── src/
 │   ├── app.py
 │   ├── calc.py
+│   ├── type_convert.py
+│   ├── CompressedQueue.py
 │   ├── templates/
-│   │   ├── index.html
-│   │   └── calculate_unit_price.html
+│   │   ├── base.html
+│   │   ├── dashboard.html
+│   │   ├── new_record.html
+│   │   ├── edit_record.html
+│   │   ├── calculate_unit_price.html
+│   │   └── error.html
 │   └── static/
 │       └── css/
 ├── requirements.txt
@@ -26,10 +32,10 @@ cost-and-profit-sample/
 ### 3.2. ルート
 | ルート | 機能 |
 |--------|------|
-| /dashboard | ダッシュボード |
-| /dashboard/new | 新規レコード追加 |
-| /dashboard/<int:record_id>/edit | レコード編集 |
-| /calculate/unit_price | 払い出し単価計算ページ |
+| `/dashboard` | ダッシュボード |
+| `/dashboard/new` | 新規レコード追加 |
+| `/dashboard/<int:record_id>/edit` | レコード編集 |
+| `/calculate/unit_price` | 払い出し単価計算ページ |
 
 ### 3.3. データ構造
 データは、以下のような構造です。
@@ -54,39 +60,39 @@ cost-and-profit-sample/
 ### 4.1. 払い出し単価計算（先入先出法）
 以下のコードでは、先入先出法（FIFO）による払い出し単価の計算を行っています。まず、開始時点の在庫数量と単価を基に、受入れと払出しのデータを順に処理していきます。アルゴリズムはキューを用いており、受入れた単価を順にキューに追加し、払出しの際にはキューから先頭の単価を取り出して計算します。
 ```python
-        # 先入先出法
-        fifo_cost = 0
-        fifo_calc_queue = CompressedQueue()
-        for i in range(start_quantity):
-            fifo_calc_queue.push(fifo_start_unit_price)
-        for row in current_rows:
-            if row["category"] == "直接材料費（受入）":
-                for i in range(type_convert.to_int(row["quantity"])):
-                    fifo_calc_queue.push(row["unit_price"],)
-            elif row["category"] == "直接材料費（払出）":
-                for i in range(type_convert.to_int(row["quantity"])):
-                    fifo_cost += fifo_calc_queue.pop()
+# 先入先出法
+fifo_cost = 0
+fifo_calc_queue = CompressedQueue()
+for i in range(start_quantity):
+    fifo_calc_queue.push(fifo_start_unit_price)
+for row in current_rows:
+    if row["category"] == "直接材料費（受入）":
+        for i in range(type_convert.to_int(row["quantity"])):
+            fifo_calc_queue.push(row["unit_price"],)
+    elif row["category"] == "直接材料費（払出）":
+        for i in range(type_convert.to_int(row["quantity"])):
+            fifo_cost += fifo_calc_queue.pop()
 
-        fifo_inventory_amount = fifo_start_amount + total_received_amount["total_amount"] - fifo_cost
+fifo_inventory_amount = fifo_start_amount + total_received_amount["total_amount"] - fifo_cost
 ```
 ### 4.2. 払い出し単価計算（移動平均法）
 以下のコードでは、移動平均法による払い出し単価の計算を行っています。まず、開始時点の在庫数量と金額を基に、受入れと払出しのデータを順に処理していきます。アルゴリズムは、受入れた金額と数量を累積し、払出しの際には累積した金額と数量から平均単価を計算して払い出し単価を求めます。
 ```python
-        # 移動平均法
-        moving_average_cost = 0
-        amount_total = moving_average_start_amount
-        quantity_total = start_quantity
-        for row in current_rows:
-            if row["category"] == "直接材料費（受入）":
-                amount_total += row["amount"]
-                quantity_total += row["quantity"]
-            elif row["category"] == "直接材料費（払出）":
-                if quantity_total > 0:
-                    moving_average_cost += (amount_total / quantity_total) * row["quantity"]
-                    amount_total -= (amount_total / quantity_total) * row["quantity"]
-                    quantity_total -= row["quantity"]
+# 移動平均法
+moving_average_cost = 0
+amount_total = moving_average_start_amount
+quantity_total = start_quantity
+for row in current_rows:
+    if row["category"] == "直接材料費（受入）":
+        amount_total += row["amount"]
+        quantity_total += row["quantity"]
+    elif row["category"] == "直接材料費（払出）":
+        if quantity_total > 0:
+            moving_average_cost += (amount_total / quantity_total) * row["quantity"]
+            amount_total -= (amount_total / quantity_total) * row["quantity"]
+            quantity_total -= row["quantity"]
 
-        moving_average_amount = moving_average_start_amount + total_received_amount["total_amount"] - moving_average_cost
+moving_average_amount = moving_average_start_amount + total_received_amount["total_amount"] - moving_average_cost
 ```
 
 
@@ -96,6 +102,10 @@ cost-and-profit-sample/
 
 ### 5.2 異常な入力結果
 ![異常な入力結果](./img/faild_input.png)
+
+### 5.3 計算結果
+![計算結果](./img/calc_result_comparison.png)
+
 
 ## 6. 開発過程
 以下のURLに、開発履歴があります。
